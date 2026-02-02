@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Story</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #4a69bd;
+      color: white;
+      padding: 16px;
+      text-align: center;
+    }
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 16px;
+    }
+    textarea {
+      width: 100%;
+      height: 200px;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      resize: vertical;
+    }
+    .buttons {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .save { background: #38ada9; color: white; }
+    .delete { background: #e55039; color: white; }
+    .new { background: #60a3bc; color: white; }
+    .story-list {
+      margin-top: 24px;
+    }
+    .story-item {
+      background: white;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .story-item span {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📖 Daily Story of the Day</h1>
+    <p>Write, Save, and Manage your daily stories</p>
+  </header>
+
+  <div class="container">
+    <h2>Today's Story</h2>
+    <textarea id="storyInput" placeholder="Write your story here..."></textarea>
+
+    <div class="buttons">
+      <button class="save" onclick="saveStory()">💾 Save Story</button>
+      <button class="delete" onclick="deleteStory()">🗑 Delete Story</button>
+      <button class="new" onclick="newStory()">➕ New Story</button>
+    </div>
+
+    <div class="story-list">
+      <h2>Saved Stories</h2>
+      <div id="stories"></div>
+    </div>
+  </div>
+
+  <script>
+    const storyInput = document.getElementById('storyInput');
+    const storiesDiv = document.getElementById('stories');
+
+    function loadStories() {
+      const stories = JSON.parse(localStorage.getItem('stories')) || [];
+      storiesDiv.innerHTML = '';
+      stories.forEach((story, index) => {
+        const div = document.createElement('div');
+        div.className = 'story-item';
+        div.innerHTML = `
+          <span>Story ${index + 1}</span>
+          <button class="delete" onclick="removeStory(${index})">Delete</button>
+        `;
+        storiesDiv.appendChild(div);
+      });
+    }
+
+    function saveStory() {
+      if (!storyInput.value.trim()) return alert('Story is empty!');
+      const stories = JSON.parse(localStorage.getItem('stories')) || [];
+      stories.push(storyInput.value);
+      localStorage.setItem('stories', JSON.stringify(stories));
+      storyInput.value = '';
+      loadStories();
+    }
+
+    function deleteStory() {
+      storyInput.value = '';
+    }
+
+    function newStory() {
+      storyInput.value = '';
+    }
+
+    function removeStory(index) {
+      const stories = JSON.parse(localStorage.getItem('stories')) || [];
+      stories.splice(index, 1);
+      localStorage.setItem('stories', JSON.stringify(stories));
+      loadStories();
+    }
+
+    loadStories();
+  </script>
+</body>
+</html>
